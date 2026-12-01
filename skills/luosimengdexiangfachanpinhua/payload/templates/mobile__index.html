@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=430">
+<title>移动端原型</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 状态栏：不要删，移动端原型靠它建立"这是一台手机"的语境 -->
+  <div class="statusbar">
+    <span>09:41</span>
+    <span class="sb-right">
+      <span class="sb-bars"><i></i><i></i><i></i><i></i></span>
+      <span class="sb-battery"><i></i></span>
+    </span>
+  </div>
+
+  <!-- 导航栏：标题由当前页的 data-title 自动写入，返回按钮由脚本按返回栈自动显隐 -->
+  <div class="navbar">
+    <button class="nav-btn nav-back" data-back aria-label="返回"></button>
+    <h1 id="page-title">首页</h1>
+    <button class="nav-btn" data-open="sheet-filter" aria-label="筛选">筛选</button>
+  </div>
+
+  <main>
+
+    <!-- 离线提示条：叠加显示，不参与状态区互斥。由 data-offline 切换 -->
+    <div class="offline-bar" id="offline-bar">
+      <span>离线中 · 数据已存本地，联网后自动同步</span>
+    </div>
+
+    <!-- ============ 页面 1：首页 ============ -->
+    <section class="page active" id="page-home" data-title="首页">
+
+      <!-- 加载态 -->
+      <div class="state active" id="home-loading">
+        <div class="skeleton-row">
+          <div class="skeleton w60"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton w40"></div>
+        </div>
+        <div class="skeleton-row">
+          <div class="skeleton w40"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton w60"></div>
+        </div>
+      </div>
+
+      <!-- 错误态 -->
+      <div class="state" id="home-error">
+        <div class="error-tip">
+          <span>加载失败，请检查网络后重试</span>
+          <button class="btn" data-state="home-loading">重试</button>
+        </div>
+      </div>
+
+      <!-- 空态 -->
+      <div class="state" id="home-empty">
+        <div class="empty">
+          <p>暂无数据</p>
+          <p class="muted">当前筛选条件下没有记录</p>
+          <button class="btn" data-open="sheet-filter">调整筛选</button>
+        </div>
+      </div>
+
+      <!-- 正常内容 -->
+      <div class="state" id="home-list">
+        <div class="stats">
+          <div class="stat"><div class="stat-num">12</div><div class="stat-label">待处理</div></div>
+          <div class="stat"><div class="stat-num">35</div><div class="stat-label">已完成</div></div>
+          <div class="stat"><div class="stat-num">3</div><div class="stat-label">异常</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <h2>列表标题</h2>
+            <span class="muted">共 50 条</span>
+          </div>
+          <div class="list-item" data-page="page-detail">
+            <div class="li-main">
+              <div class="li-title">列表项标题</div>
+              <div class="li-sub">辅助说明 · 2026-09-02 09:30</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-warning">待处理</span></div>
+            <span class="chev"></span>
+          </div>
+          <div class="list-item" data-page="page-detail">
+            <div class="li-main">
+              <div class="li-title">列表项标题</div>
+              <div class="li-sub">辅助说明 · 2026-09-02 08:15</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-success">已完成</span></div>
+            <span class="chev"></span>
+          </div>
+          <div class="list-item" data-page="page-detail">
+            <div class="li-main">
+              <div class="li-title">列表项标题</div>
+              <div class="li-sub">辅助说明 · 2026-09-01 17:40</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-danger">异常</span></div>
+            <span class="chev"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 页面 2：详情（从列表点进，带返回 + 底部操作条） ============ -->
+    <section class="page" id="page-detail" data-title="详情" data-action>
+      <div class="card">
+        <div class="card-hd"><h2>基本信息</h2><span class="badge badge-warning">待处理</span></div>
+        <div class="field">
+          <label>名称</label>
+          <input class="input" value="列表项标题">
+        </div>
+        <div class="field">
+          <label>类型</label>
+          <select class="select">
+            <option>类型 A</option>
+            <option>类型 B</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>备注<em class="req">*</em></label>
+          <textarea class="textarea" placeholder="请输入" required></textarea>
+          <div class="err-msg">请填写备注</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 页面 3：我的 ============ -->
+    <section class="page" id="page-mine" data-title="我的">
+      <div class="card">
+        <div class="list-item">
+          <div class="li-main">
+            <div class="li-title">张三</div>
+            <div class="li-sub">巡检一组 · 工号 10086</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="list-item" data-toast="切换账号">
+          <div class="li-main"><div class="li-title">切换账号</div></div>
+          <span class="chev"></span>
+        </div>
+        <div class="list-item" data-offline>
+          <div class="li-main"><div class="li-title">模拟离线</div></div>
+          <span class="chev"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部 Tab 栏：图标用内联 SVG，禁止外链图标字体
+       Tab 由 .tabbar .tab 识别。写 data-page 即切页+高亮；不写则只高亮（如"扫码"这类动作型 Tab）
+       需要按角色区分时，在 Tab 上加 data-role="角色名" -->
+  <nav class="tabbar">
+    <button class="tab active" data-page="page-home">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>首页</span>
+    </button>
+    <button class="tab" data-toast="打开扫码">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M17 21h7"/></svg>
+      <span>扫码</span>
+    </button>
+    <button class="tab" data-page="page-mine">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+  <!-- 底部固定操作条：仅当当前页带 data-action 时显示（由脚本控制） -->
+  <div class="action-bar">
+    <button class="btn btn-lg" data-back>取消</button>
+    <button class="btn btn-lg btn-primary" data-toast="已提交">提交</button>
+  </div>
+
+  <!-- 底部弹层 -->
+  <div class="mask" data-close></div>
+
+  <div class="sheet" id="sheet-detail">
+    <div class="sheet-hd">
+      <h3>详情标题</h3>
+      <button class="nav-btn" data-close aria-label="关闭">✕</button>
+    </div>
+    <div class="sheet-bd">
+      <div class="field">
+        <label>字段名称</label>
+        <input class="input" value="字段值">
+      </div>
+      <div class="field">
+        <label>备注</label>
+        <textarea class="textarea" placeholder="请输入"></textarea>
+      </div>
+    </div>
+    <div class="sheet-ft">
+      <button class="btn" data-close>取消</button>
+      <button class="btn btn-primary" data-submit="sheet-detail">保存</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-filter">
+    <div class="sheet-hd">
+      <h3>筛选</h3>
+      <button class="nav-btn" data-close aria-label="关闭">✕</button>
+    </div>
+    <div class="sheet-bd">
+      <div class="field">
+        <label>状态</label>
+        <select class="select">
+          <option>全部</option>
+          <option>待处理</option>
+          <option>已完成</option>
+        </select>
+      </div>
+    </div>
+    <div class="sheet-ft">
+      <button class="btn" data-state="home-empty">重置（演示空态）</button>
+      <button class="btn btn-primary" data-close data-toast="已应用筛选">确定</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- 角色切换器：角色 >= 2 时保留，交付给研发前可删 -->
+  <div class="role-switch">
+    <span>当前角色</span>
+    <select id="role-select">
+      <option>角色 A</option>
+      <option>角色 B</option>
+    </select>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

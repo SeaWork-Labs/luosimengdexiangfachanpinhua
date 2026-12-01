@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>详情页</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="logo">产品名</div>
+    <nav class="nav">
+      <a href="../index.html">列表页</a>
+      <a href="detail.html" class="active">详情页</a>
+      <a href="overview.html">概览页</a>
+    </nav>
+    <div class="user">用户名</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">首页</a> / <a href="../index.html">列表</a> / <span>详情</span></div>
+
+  <main>
+    <section class="card">
+      <div class="card-hd">
+        <h2>基本信息</h2>
+        <span class="badge badge-success">已生效</span>
+      </div>
+      <div class="card-bd">
+        <dl class="info-grid">
+          <dt>字段名</dt><dd>示例数据</dd>
+          <dt>字段名</dt><dd>示例数据</dd>
+          <dt>字段名</dt><dd>示例数据</dd>
+          <dt>字段名</dt><dd>示例数据</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-bd">
+        <div class="tabs">
+          <a href="#" class="active" data-tab="t1" onclick="return false">子列表</a>
+          <a href="#" data-tab="t2" onclick="return false">操作日志</a>
+        </div>
+        <div class="state active" data-panel="t1">
+          <table>
+            <thead><tr><th>字段名</th><th>字段名</th><th class="num">数值</th></tr></thead>
+            <tbody><tr><td>示例数据</td><td>示例数据</td><td class="num">1,234</td></tr></tbody>
+          </table>
+        </div>
+        <div class="state" data-panel="t2">
+          <div class="empty"><p>暂无操作记录</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="spacer"></div>
+      <button class="btn btn-danger">删除</button>
+      <button class="btn" data-toast="已驳回">驳回</button>
+      <button class="btn btn-primary" data-toast="已提交审核">提交审核</button>
+    </div>
+  </main>
+</div>
+
+<div class="mask" id="mask"></div>
+<div class="toast" id="toast"></div>
+
+<div class="role-switch">
+  <span class="muted">当前角色</span>
+  <select class="select select-sm" data-role-switch>
+    <option>管理员</option><option>运营</option><option>审批人</option>
+  </select>
+</div>
+
+<script src="../script.js"></script>
+<script>
+document.querySelectorAll('.tabs a').forEach(function(a){
+  a.addEventListener('click', function(){
+    document.querySelectorAll('.tabs a').forEach(function(x){x.classList.remove('active')});
+    a.classList.add('active');
+    var tab=a.getAttribute('data-tab');
+    document.querySelectorAll('[data-panel]').forEach(function(p){
+      p.classList.toggle('active', p.getAttribute('data-panel')===tab);
+    });
+  });
+});
+</script>
+</body>
+</html>

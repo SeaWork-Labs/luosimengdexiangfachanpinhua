@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型骨架 · 多文件</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="logo">产品名</div>
+    <nav class="nav">
+      <a href="index.html" class="active">列表页</a>
+      <a href="pages/detail.html">详情页</a>
+      <a href="pages/overview.html">概览页</a>
+    </nav>
+    <div class="user">用户名</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">首页</a> / <span>当前页</span></div>
+
+  <main>
+    <div class="toolbar">
+      <input class="input" placeholder="搜索关键词" style="width:200px">
+      <select class="select"><option>全部状态</option></select>
+      <div class="spacer"></div>
+      <button class="btn" data-open="modal-import">批量导入</button>
+      <button class="btn btn-primary" data-open="modal-create">新建</button>
+    </div>
+
+    <section class="card">
+      <div class="card-hd"><h2>列表标题</h2><span class="muted">共 0 条</span></div>
+      <div class="card-bd">
+
+        <div class="state active" id="st-list">
+          <table>
+            <thead>
+              <tr>
+                <th>字段名</th><th>字段名</th><th>状态</th>
+                <th class="num">数值</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>示例数据</td>
+                <td>示例数据</td>
+                <td><span class="badge badge-success">已生效</span></td>
+                <td class="num">1,234</td>
+                <td class="ops"><a href="pages/detail.html">详情</a><a href="#">编辑</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="state" id="st-empty">
+          <div class="empty">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#d1d5db" stroke-width="2" aria-hidden="true">
+              <rect x="8" y="12" width="32" height="24" rx="3"/><path d="M8 20h32M16 28h16"/>
+            </svg>
+            <p>暂无数据</p>
+            <button class="btn btn-primary">新建</button>
+          </div>
+        </div>
+
+        <div class="state" id="st-loading">
+          <div class="skeleton" style="width:40%"></div>
+          <div class="skeleton" style="width:70%"></div>
+          <div class="skeleton" style="width:60%"></div>
+        </div>
+
+        <div class="state" id="st-error">
+          <div class="empty">
+            <p class="text-danger">加载失败，请稍后重试</p>
+            <button class="btn">重试</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="mask" id="mask"></div>
+
+<div class="modal" id="modal-create">
+  <div class="modal-hd">新建</div>
+  <div class="modal-bd">
+    <div class="field">
+      <label for="f1">字段名</label>
+      <input class="input w-full" id="f1" placeholder="请输入">
+      <div class="err-msg">字段不能为空</div>
+    </div>
+  </div>
+  <div class="modal-ft">
+    <button class="btn" data-close>取消</button>
+    <button class="btn btn-primary" data-submit="modal-create">确定</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-import">
+  <div class="modal-hd">批量导入</div>
+  <div class="modal-bd"><p class="muted">请选择 Excel 文件，导入结果将在本弹窗内反馈。</p></div>
+  <div class="modal-ft">
+    <button class="btn" data-close>取消</button>
+    <button class="btn btn-primary" data-toast="导入成功 32 条，失败 2 条" data-close>开始导入</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="role-switch">
+  <span class="muted">当前角色</span>
+  <select class="select select-sm" data-toast-onchange>
+    <option>管理员</option><option>运营</option><option>审批人</option>
+  </select>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

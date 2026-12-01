@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=430">
+<title>设备巡检 · 移动端原型</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <div class="statusbar">
+    <span>09:41</span>
+    <span class="sb-right">
+      <span class="sb-bars"><i></i><i></i><i></i><i></i></span>
+      <span class="sb-battery"><i></i></span>
+    </span>
+  </div>
+
+  <div class="navbar">
+    <button class="nav-btn nav-back" id="btn-back" aria-label="返回"></button>
+    <h1 id="page-title">今日巡检</h1>
+    <button class="nav-btn" id="btn-more" data-toast="更多操作" aria-label="更多">···</button>
+  </div>
+
+  <main>
+
+    <div class="offline-bar" id="offline-bar" style="display:none">
+      <span>离线中 · 数据已存本地，联网后自动同步</span>
+    </div>
+
+    <!-- ============ 巡检员 · 今日任务 ============ -->
+    <section class="page active" id="page-tasks" data-title="今日巡检">
+      <div class="stats">
+        <div class="stat"><div class="stat-num">12</div><div class="stat-label">待巡检</div></div>
+        <div class="stat"><div class="stat-num">35</div><div class="stat-label">已完成</div></div>
+        <div class="stat"><div class="stat-num text-danger">3</div><div class="stat-label">异常</div></div>
+      </div>
+
+      <div class="state" id="tasks-error">
+        <div class="error-tip">
+          <span>任务加载失败，请检查网络</span>
+          <button class="btn btn-sm" data-state="tasks-list">重试</button>
+        </div>
+      </div>
+
+      <div class="state" id="tasks-loading">
+        <div class="skeleton-row"><div class="skeleton w60"></div><div class="skeleton"></div><div class="skeleton w40"></div></div>
+        <div class="skeleton-row"><div class="skeleton w40"></div><div class="skeleton"></div><div class="skeleton w60"></div></div>
+        <div class="skeleton-row"><div class="skeleton"></div><div class="skeleton w60"></div><div class="skeleton w40"></div></div>
+      </div>
+
+      <div class="state" id="tasks-empty">
+        <div class="empty">
+          <p>今日暂无巡检任务</p>
+          <p>任务由管理员按巡检计划自动生成</p>
+          <button class="btn" data-state="tasks-list">刷新</button>
+        </div>
+      </div>
+
+      <div class="state active" id="tasks-list">
+        <div class="group-title">一号路线 · 反应区<span class="muted">（3 台）</span></div>
+        <div class="card">
+          <div class="list-item" data-page="page-inspect">
+            <div class="li-main">
+              <div class="li-title">反应釜进料泵</div>
+              <div class="li-sub">位号 P-102A · 上次巡检 09-01 14:20</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-info">待巡检</span></div>
+            <span class="chev"></span>
+          </div>
+          <div class="list-item" data-page="page-inspect">
+            <div class="li-main">
+              <div class="li-title">原料罐</div>
+              <div class="li-sub">位号 V-201 · 上次巡检 09-01 14:35</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-info">待巡检</span></div>
+            <span class="chev"></span>
+          </div>
+          <div class="list-item" data-page="page-inspect">
+            <div class="li-main">
+              <div class="li-title">循环水换热器</div>
+              <div class="li-sub">位号 E-305 · 已完成 09-02 08:05</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-success">已完成</span></div>
+            <span class="chev"></span>
+          </div>
+        </div>
+
+        <div class="group-title">二号路线 · 压缩机房<span class="muted">（2 台）</span></div>
+        <div class="card">
+          <div class="list-item" data-page="page-inspect">
+            <div class="li-main">
+              <div class="li-title">循环氢压缩机</div>
+              <div class="li-sub">位号 C-401 · 计划 08:00 前完成</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-danger">已超期</span></div>
+            <span class="chev"></span>
+          </div>
+          <div class="list-item" data-page="page-inspect">
+            <div class="li-main">
+              <div class="li-title">润滑油站</div>
+              <div class="li-sub">位号 L-402 · 计划 10:00 前完成</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-info">待巡检</span></div>
+            <span class="chev"></span>
+          </div>
+        </div>
+
+        <div class="demo-bar">
+          <span class="muted">状态演示</span>
+          <button class="btn btn-sm" data-state="tasks-loading">加载</button>
+          <button class="btn btn-sm" data-state="tasks-empty">空态</button>
+          <button class="btn btn-sm" data-state="tasks-error">错误</button>
+          <button class="btn btn-sm" data-state="tasks-list">正常</button>
+          <button class="btn btn-sm" data-toggle-offline>离线</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 巡检员 · 巡检填报 ============ -->
+    <section class="page" id="page-inspect" data-title="巡检填报">
+      <div class="card">
+        <div class="card-hd">
+          <h2>循环氢压缩机</h2>
+          <span class="badge badge-success">正常</span>
+        </div>
+        <div class="card-bd">
+          <div class="kv"><span>位号</span><b>C-401</b></div>
+          <div class="kv"><span>位置</span><b>压缩机房 · 二层</b></div>
+          <div class="kv"><span>上次巡检</span><b>09-01 14:20 张伟</b></div>
+          <div class="kv"><span>巡检模板</span><b>往复压缩机日常巡检 v2.1</b></div>
+        </div>
+      </div>
+
+      <div class="group-title">检查项<span class="muted">（7 项 · 模板 v2.1）</span></div>
+
+      <div class="card" id="inspect-form">
+        <div class="check-item">
+          <div class="ci-hd"><span class="ci-name">1. 轴承温度</span><span class="ci-hint">正常 ≤75 ℃</span></div>
+          <div class="ci-body">
+            <div class="field-inline">
+              <input class="input num-input" type="number" value="68" data-max="75"><span class="unit">℃</span>
+            </div>
+            <div class="err-msg">实测值超出正常范围，请判定为不合格并上报异常</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="ci-hd"><span class="ci-name">2. 振动值</span><span class="ci-hint">正常 ≤4.5 mm/s</span></div>
+          <div class="ci-body">
+            <div class="field-inline">
+              <input class="input num-input" type="number" value="3.2" data-max="4.5"><span class="unit">mm/s</span>
+            </div>
+            <div class="err-msg">实测值超出正常范围，请判定为不合格并上报异常</div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="ci-hd"><span class="ci-name">3. 润滑油位</span></div>
+          <div class="ci-body">
+            <div class="seg" data-seg>
+              <button type="button" class="seg-btn active" data-val="ok">合格</button>
+              <button type="button" class="seg-btn" data-val="ng">不合格</button>
+            </div>
+            <div class="defect-box">
+              <div class="field">
+                <label>异常描述 <span class="req">*</span></label>
+                <textarea class="textarea" placeholder="描述异常现象，如：油位低于下限刻度 1/3"></textarea>
+                <div class="err-msg">请填写异常描述</div>
+              </div>
+              <div class="field">
+                <label>现场照片 <span class="req">*</span></label>
+                <div class="photo-row">
+                  <button type="button" class="photo-slot" data-open="sheet-camera"><span>＋ 现场拍摄</span></button>
+                  <span class="muted">只能调用相机拍摄，不支持从相册选择</span>
+                </div>
+                <div class="err-msg">请现场拍摄照片</div>
+              </div>
+              <div class="field">
+                <label>缺陷等级 <span class="req">*</span></label>
+                <select class="select" data-severity>
+                  <option value="minor">一般</option>
+                  <option value="major">重大</option>
+                  <option value="critical">紧急</option>
+                </select>
+                <div class="critical-warn">判定为「紧急」并提交后，本设备将自动置为<b>停用</b>，并立即通知班长</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="ci-hd"><span class="ci-name">4. 密封点泄漏</span></div>
+          <div class="ci-body">
+            <div class="seg" data-seg>
+              <button type="button" class="seg-btn active" data-val="ok">合格</button>
+              <button type="button" class="seg-btn" data-val="ng">不合格</button>
+            </div>
+            <div class="defect-box">
+              <div class="field">
+                <label>异常描述 <span class="req">*</span></label>
+                <textarea class="textarea" placeholder="描述泄漏位置与程度"></textarea>
+                <div class="err-msg">请填写异常描述</div>
+              </div>
+              <div class="field">
+                <label>现场照片 <span class="req">*</span></label>
+                <div class="photo-row">
+                  <button type="button" class="photo-slot" data-open="sheet-camera"><span>＋ 现场拍摄</span></button>
+                  <span class="muted">只能调用相机拍摄</span>
+                </div>
+                <div class="err-msg">请现场拍摄照片</div>
+              </div>
+              <div class="field">
+                <label>缺陷等级 <span class="req">*</span></label>
+                <select class="select" data-severity>
+                  <option value="minor">一般</option>
+                  <option value="major">重大</option>
+                  <option value="critical">紧急</option>
+                </select>
+                <div class="critical-warn">判定为「紧急」并提交后，本设备将自动置为<b>停用</b>，并立即通知班长</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="ci-hd"><span class="ci-name">5. 地脚螺栓紧固</span></div>
+          <div class="ci-body">
+            <div class="seg" data-seg>
+              <button type="button" class="seg-btn active" data-val="ok">合格</button>
+              <button type="button" class="seg-btn" data-val="ng">不合格</button>
+            </div>
+            <div class="defect-box">
+              <div class="field">
+                <label>异常描述 <span class="req">*</span></label>
+                <textarea class="textarea" placeholder="描述异常现象"></textarea>
+                <div class="err-msg">请填写异常描述</div>
+              </div>
+              <div class="field">
+                <label>现场照片 <span class="req">*</span></label>
+                <div class="photo-row">
+                  <button type="button" class="photo-slot" data-open="sheet-camera"><span>＋ 现场拍摄</span></button>
+                  <span class="muted">只能调用相机拍摄</span>
+                </div>
+                <div class="err-msg">请现场拍摄照片</div>
+              </div>
+              <div class="field">
+                <label>缺陷等级 <span class="req">*</span></label>
+                <select class="select" data-severity>
+                  <option value="minor">一般</option>
+                  <option value="major">重大</option>
+                  <option value="critical">紧急</option>
+                </select>
+                <div class="critical-warn">判定为「紧急」并提交后，本设备将自动置为<b>停用</b>，并立即通知班长</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="ci-hd"><span class="ci-name">6. 运行声音</span></div>
+          <div class="ci-body">
+            <div class="seg" data-seg>
+              <button type="button" class="seg-btn active" data-val="ok">无异响</button>
+              <button type="button" class="seg-btn" data-val="ng">有异响</button>
+            </div>
+            <div class="defect-box">
+              <div class="field">
+                <label>异常描述 <span class="req">*</span></label>
+                <textarea class="textarea" placeholder="描述异响位置与特征"></textarea>
+                <div class="err-msg">请填写异常描述</div>
+              </div>
+              <div class="field">
+                <label>现场照片 <span class="req">*</span></label>
+                <div class="photo-row">
+                  <button type="button" class="photo-slot" data-open="sheet-camera"><span>＋ 现场拍摄</span></button>
+                  <span class="muted">只能调用相机拍摄</span>
+                </div>
+                <div class="err-msg">请现场拍摄照片</div>
+              </div>
+              <div class="field">
+                <label>缺陷等级 <span class="req">*</span></label>
+                <select class="select" data-severity>
+                  <option value="minor">一般</option>
+                  <option value="major">重大</option>
+                  <option value="critical">紧急</option>
+                </select>
+                <div class="critical-warn">判定为「紧急」并提交后，本设备将自动置为<b>停用</b>，并立即通知班长</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="ci-hd"><span class="ci-name">7. 其他情况说明</span><span class="ci-hint">选填</span></div>
+          <div class="ci-body">
+            <textarea class="textarea" placeholder="无异常可留空"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-bar">
+        <span class="muted">演示</span>
+        <button class="btn btn-sm" data-demo-fill>把第 3 项设为不合格（不填必填项）</button>
+      </div>
+    </section>
+
+    <!-- ============ 班长 · 今日看板 ============ -->
+    <section class="page" id="page-board" data-title="今日巡检看板">
+      <div class="card">
+        <div class="card-bd board-hero">
+          <div class="hero-num">74<small>%</small></div>
+          <div class="hero-label">今日巡检完成率</div>
+          <div class="hero-sub">应巡检 47 台 · 已完成 35 台</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-num">12</div><div class="stat-label">待巡检</div></div>
+        <div class="stat"><div class="stat-num text-danger">3</div><div class="stat-label">异常</div></div>
+        <div class="stat"><div class="stat-num text-danger">2</div><div class="stat-label">超期</div></div>
+      </div>
+
+      <div class="state" id="board-error">
+        <div class="error-tip"><span>看板数据加载失败</span><button class="btn btn-sm" data-state="board-list">重试</button></div>
+      </div>
+
+      <div class="state" id="board-empty">
+        <div class="empty"><p>今日暂无巡检计划</p><p>计划由管理员按周期自动生成</p></div>
+      </div>
+
+      <div class="state active" id="board-list">
+        <div class="group-title">各路线完成情况</div>
+        <div class="card">
+          <div class="list-item">
+            <div class="li-main">
+              <div class="li-title">一号路线 · 反应区</div>
+              <div class="progress"><i style="width:100%"></i></div>
+            </div>
+            <div class="li-extra"><b>12/12</b></div>
+          </div>
+          <div class="list-item">
+            <div class="li-main">
+              <div class="li-title">二号路线 · 压缩机房</div>
+              <div class="progress"><i style="width:53%"></i></div>
+            </div>
+            <div class="li-extra"><b class="text-danger">8/15</b></div>
+          </div>
+          <div class="list-item">
+            <div class="li-main">
+              <div class="li-title">三号路线 · 罐区</div>
+              <div class="progress"><i style="width:75%"></i></div>
+            </div>
+            <div class="li-extra"><b>15/20</b></div>
+          </div>
+        </div>
+
+        <div class="group-title">超期未巡检<span class="muted">（2 台）</span></div>
+        <div class="card">
+          <div class="list-item">
+            <div class="li-main">
+              <div class="li-title">循环氢压缩机</div>
+              <div class="li-sub">位号 C-401 · 计划 08:00 · 责任人 张伟</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-danger">超期 1h41m</span></div>
+          </div>
+          <div class="list-item">
+            <div class="li-main">
+              <div class="li-title">原料罐</div>
+              <div class="li-sub">位号 V-201 · 计划 08:30 · 责任人 李明</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-danger">超期 1h11m</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 班长 · 异常列表 ============ -->
+    <section class="page" id="page-defects" data-title="异常处理">
+      <div class="filter-bar">
+        <button class="chip active" data-filter="all">全部 3</button>
+        <button class="chip" data-filter="pending">待派单 1</button>
+        <button class="chip" data-filter="doing">处理中 1</button>
+        <button class="chip" data-filter="review">待验收 1</button>
+      </div>
+
+      <div class="state" id="defects-empty">
+        <div class="empty"><p>该状态下暂无异常</p></div>
+      </div>
+
+      <div class="state active" id="defects-list">
+        <div class="card">
+          <div class="list-item" data-status="pending" data-open="sheet-defect">
+            <div class="li-main">
+              <div class="li-title"><span class="badge badge-danger">紧急</span> 循环氢压缩机 · 密封点泄漏</div>
+              <div class="li-sub">C-401 · 09-02 08:15 张伟 · 设备已停用</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-muted">待派单</span></div>
+            <span class="chev"></span>
+          </div>
+          <div class="list-item" data-status="doing" data-open="sheet-defect">
+            <div class="li-main">
+              <div class="li-title"><span class="badge badge-warning">重大</span> 反应釜进料泵 · 轴承温度超限</div>
+              <div class="li-sub">P-102A · 实测 82℃ · 09-02 07:40 李明</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-info">处理中</span></div>
+            <span class="chev"></span>
+          </div>
+          <div class="list-item" data-status="review" data-open="sheet-defect">
+            <div class="li-main">
+              <div class="li-title"><span class="badge badge-muted">一般</span> 原料罐 · 液位计玻璃模糊</div>
+              <div class="li-sub">V-201 · 09-01 16:20 张伟</div>
+            </div>
+            <div class="li-extra"><span class="badge badge-warning">待验收</span></div>
+            <span class="chev"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-page="page-tasks" data-role="巡检员">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>任务</span>
+    </button>
+    <button class="tab" data-page="page-board" data-role="班长">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="3" y="16" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/></svg><span>看板</span>
+    </button>
+    <button class="tab tab-scan" data-toast="调起相机扫描设备二维码">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M17 21h7"/></svg><span>扫码</span>
+    </button>
+    <button class="tab" data-page="page-defects" data-role="班长">
+      <svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17v.5"/></svg><span>异常</span>
+    </button>
+    <button class="tab" data-toast="我的" data-role="巡检员">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span>我的</span>
+    </button>
+  </nav>
+
+  <div class="action-bar" id="action-submit" style="display:none">
+    <button class="btn btn-lg" data-toast="已暂存到本地，联网后自动同步">暂存</button>
+    <button class="btn btn-lg btn-primary" id="btn-submit">提交巡检记录</button>
+  </div>
+
+  <div class="mask" data-close></div>
+
+  <div class="sheet" id="sheet-camera">
+    <div class="sheet-hd"><h3>现场拍摄</h3><button class="nav-btn" data-close aria-label="关闭">✕</button></div>
+    <div class="sheet-bd">
+      <div class="camera-view">
+        <div class="camera-frame"></div>
+        <span class="camera-tip">将设备缺陷部位置于取景框内</span>
+      </div>
+      <div class="watermark-preview">
+        <b>照片将自动叠加水印</b>
+        <div class="wm-line">2026-09-02 09:41 · 压缩机房 · 张伟</div>
+      </div>
+      <p class="muted">系统仅允许调用相机实时拍摄，不支持从相册选择，以确保照片为现场真实采集。</p>
+    </div>
+    <div class="sheet-ft">
+      <button class="btn" data-close>取消</button>
+      <button class="btn btn-primary" data-shot>拍摄</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-defect">
+    <div class="sheet-hd"><h3>异常详情</h3><button class="nav-btn" data-close aria-label="关闭">✕</button></div>
+    <div class="sheet-bd">
+      <div class="kv"><span>设备</span><b>循环氢压缩机 C-401</b></div>
+      <div class="kv"><span>巡检项</span><b>密封点泄漏</b></div>
+      <div class="kv"><span>上报人</span><b>张伟 · 09-02 08:15</b></div>
+      <div class="kv"><span>缺陷等级</span><b><span class="badge badge-danger">紧急</span></b></div>
+      <div class="kv"><span>设备状态</span><b><span class="badge badge-danger">已停用</span></b></div>
+      <div class="field" style="margin-top:12px">
+        <label>异常描述</label>
+        <div class="readonly">压缩机二段缸体密封处有轻微油雾，地面可见油迹约 20cm，需停机检查密封组件。</div>
+      </div>
+      <div class="field">
+        <label>现场照片</label>
+        <div class="photo-row">
+          <div class="photo-slot filled"><span>已拍摄</span></div>
+          <div class="photo-slot filled"><span>已拍摄</span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>指派处理人 <span class="req">*</span></label>
+        <select class="select" data-required>
+          <option value="">请选择</option>
+          <option>维修一班 · 王强</option>
+          <option>维修二班 · 赵磊</option>
+          <option>外协单位 · 机电公司</option>
+        </select>
+        <div class="err-msg">请指派处理人</div>
+      </div>
+      <div class="field">
+        <label>要求完成时间</label>
+        <input class="input" type="text" value="2026-09-02 20:00">
+      </div>
+    </div>
+    <div class="sheet-ft">
+      <button class="btn" data-close data-toast="已驳回至处理人">驳回</button>
+      <button class="btn btn-primary" data-submit="sheet-defect">指派并通知</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="role-switch">
+    <span>角色</span>
+    <select id="role-select">
+      <option>巡检员</option>
+      <option>班长</option>
+    </select>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
